@@ -1,0 +1,21 @@
+asset_id,asset_name,category,description,asset_owner,location_hosting,classification,criticality
+A-01,Merchant KYC records,Information,"Business PAN, GSTIN, incorporation docs, director ID documents stored in S3 and referenced in the onboarding DB",Head of Risk Operations,"AWS ap-south-1 (S3, RDS)",Restricted,High
+A-02,Payout and transaction records,Information,"Payout instructions, statuses, settlement files and reconciliation results",Head of Risk Operations,AWS ap-south-1 (RDS),Confidential,High
+A-03,Beneficiary bank account data,Information,"Beneficiary names, account numbers, IFSC, UPI IDs, phone numbers (field-level encrypted)",Head of Risk Operations,AWS ap-south-1 (RDS),Restricted,High
+A-04,Payout API (production service),Software / service,Public REST API used by merchants to submit payouts and query status,Head of Engineering,AWS ap-south-1 (EKS),Confidential,High
+A-05,Merchant dashboard,Software / service,"Web application for merchants: payouts, reports, user management",Head of Engineering,"AWS ap-south-1 (EKS, CloudFront)",Confidential,High
+A-06,Backoffice admin console,Software / service,"Internal console for support, risk ops and finance; local (non-SSO) accounts",Head of Engineering,AWS ap-south-1 (EKS),Restricted,High
+A-07,Production AWS accounts,Infrastructure,"Production AWS accounts: EKS, RDS, S3, networking, IAM",Head of SRE,AWS ap-south-1,Restricted,High
+A-08,DR and backup AWS account,Infrastructure,Cross-region backup vault (vault lock) and pilot-light DR environment,Head of SRE,AWS ap-south-2,Restricted,High
+A-09,Source code repositories,Information,"GitHub organisation: application, infrastructure-as-code and data pipeline repos",Head of Engineering,GitHub (SaaS),Confidential,High
+A-10,CI/CD pipelines,Software / service,GitHub Actions workflows and deployment roles,Head of SRE,GitHub (SaaS) / AWS,Confidential,High
+A-11,Secrets and cryptographic keys,Information,"KMS keys, Secrets Manager entries, API signing keys, bank mTLS certificates",Head of SRE,AWS ap-south-1,Restricted,High
+A-12,Google Workspace tenant,Service,"Email, Drive, Calendar; identity provider for SSO",Head of IT,Google Cloud (SaaS),Confidential,High
+A-13,Identity and access management,Service,"Google Workspace SSO, AWS IAM Identity Center, MFA devices",Head of IT,SaaS / AWS,Restricted,High
+A-14,Security logs and SIEM,Information,"CloudTrail, VPC flow logs, application and audit logs, SIEM",CISO,AWS ap-south-1 (security account) / SIEM SaaS,Confidential,High
+A-15,Employee laptops,Hardware,"~150 company-issued macOS and Windows laptops (MDM, FDE, EDR)",Head of IT,Office / remote,Confidential,Medium
+A-16,Office network,Infrastructure,"Firewall, switches, Wi-Fi APs in Bengaluru office; internet access only",Head of IT,Bengaluru office,Internal,Low
+A-17,Sponsor bank integration,Service,mTLS API and SFTP channels for payout submission and settlement files,CTO,AWS ap-south-1 / bank,Restricted,High
+A-18,Card processor integration,Service,Hosted payment fields and webhook integration (PCI DSS SAQ A),Head of Engineering,Processor (SaaS) / AWS,Confidential,Medium
+A-19,HR and payroll records,Information,"Employee records, payroll, background verification results in SaaS HRMS",Head of People,HRMS (SaaS),Confidential,Medium
+A-20,Customer support tickets,Information,Merchant support conversations and attachments in SaaS ticketing tool,Head of Customer Support,Ticketing (SaaS),Confidential,Medium
