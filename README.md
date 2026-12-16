@@ -120,4 +120,4 @@ A GitHub Actions workflow (`.github/workflows/validate.yml`) runs the same check
 
 ## Author
 
-*Your name here*: aspiring GRC / information security analyst. Portfolio project 1 of a series.
+**Daksh Shah**: aspiring GRC / information security analyst. Portfolio project 1 of a series.
