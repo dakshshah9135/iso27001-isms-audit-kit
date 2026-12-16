@@ -106,6 +106,7 @@ A GitHub Actions workflow (`.github/workflows/validate.yml`) runs the same check
 ```
 .
 ├── README.md
+├── LICENSE
 ├── docs/
 │   ├── 00-company-profile.md
 │   ├── document-register.md
@@ -117,6 +118,12 @@ A GitHub Actions workflow (`.github/workflows/validate.yml`) runs the same check
 ├── tools/validate.py                   # cross-reference & scoring checks
 └── .github/workflows/validate.yml
 ```
+
+## Licence
+
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Daksh Shah. You may reuse and adapt the documents, registers and script, including as templates for your own ISMS work, provided the copyright and licence notice are kept.
+
+The licence covers only the original material in this repository. ISO/IEC 27001 itself is copyrighted by ISO and IEC and is not reproduced here; buy the standard to see the full requirement and control text.
 
 ## Author
 
