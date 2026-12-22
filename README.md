@@ -85,6 +85,26 @@ python tools/validate.py
 
 A GitHub Actions workflow (`.github/workflows/validate.yml`) runs the same check on every push and pull request.
 
+## Helper tools for reusing the kit
+
+Two more standard-library scripts (Python 3.10 or newer) help reuse the kit on another company. Both are covered by tests in `tests/`, which GitHub Actions also runs.
+
+**Start a blank kit for a new company.** Keeps the folders, CSV columns, the 93 Annex A control IDs, titles and themes, the Markdown section headings and the validator. All Fernleaf content is left out.
+
+```bash
+python tools/new_company.py --name "Acme Logistics" --prefix AC --out ../acme-isms
+cd ../acme-isms && python tools/validate.py   # every error listed is a section still to fill in
+```
+
+**Import findings from a sample audit report.** Type the report's findings into a CSV (see [`examples/sample-findings.csv`](examples/sample-findings.csv)): `grade`, `clause_or_control` and `finding` are required, the NC log columns are optional. The script numbers them after the existing log and checks each one: it blocks 2013-style control numbers, controls outside Annex A, clauses outside 4 to 10, unknown risks and bad grades, and it asks questions when a finding hits a control the SoA marks Implemented or excludes, when a root cause is a symptom such as "human error", or when no risk is linked.
+
+```bash
+python tools/import_findings.py examples/sample-findings.csv --source SAMPLE-2027-01 --date 2027-01-10            # check only
+python tools/import_findings.py examples/sample-findings.csv --source SAMPLE-2027-01 --date 2027-01-10 --out new-log.csv
+```
+
+Use `--append` to add the rows to this kit's NC log, then run `python tools/validate.py`. Use `--kit <folder>` to check against another kit, such as one made with `new_company.py`.
+
 ## Skills this project demonstrates
 
 - Interpreting ISO/IEC 27001:2022 clauses 4–10 and the restructured Annex A (4 themes, 93 controls)
@@ -115,7 +135,12 @@ A GitHub Actions workflow (`.github/workflows/validate.yml`) runs the same check
 │   ├── 03-statement-of-applicability/  # clause 6.1.3 d)
 │   ├── 04-policies/                    # clause 5.2 + topic-specific policies
 │   └── 05-internal-audit/              # clauses 9.2, 10.2
-├── tools/validate.py                   # cross-reference & scoring checks
+├── tools/
+│   ├── validate.py                     # cross-reference & scoring checks
+│   ├── new_company.py                  # blank kit for a new company
+│   └── import_findings.py              # sample audit findings -> NC log, checked against the SoA
+├── examples/sample-findings.csv        # input format for import_findings.py
+├── tests/test_tools.py                 # tests for the helper tools
 └── .github/workflows/validate.yml
 ```
 

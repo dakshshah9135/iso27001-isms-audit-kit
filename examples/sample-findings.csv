@@ -1,0 +1,4 @@
+grade,clause_or_control,finding,root_cause,correction,corrective_action,action_owner,due_date,status,linked_risks
+Minor,A.8.5; A.5.17,"3 of 10 sampled admin VPN accounts could log in without MFA, contrary to the access control policy.","VPN accounts created manually outside the identity provider, so the MFA policy does not apply to them.","MFA enabled on the 3 accounts.","Move VPN authentication to the identity provider; monthly report of accounts without MFA.",Head of IT,2027-02-28,In progress,R-01
+Major,A.5.19; A.5.20,"SMS gateway receives merchant phone numbers and names with no security clause or due diligence.",No owner for supplier onboarding.,,"Name a process owner; add a security step before any contract.",CFO,2027-03-31,Open,R-08
+OFI,A.8.13,Backups have never been restored in a test.,,,Schedule a quarterly restore test.,Head of SRE,2027-03-31,Open,
